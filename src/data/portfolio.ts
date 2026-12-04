@@ -60,24 +60,28 @@ export const experience = [
   {
     role: "Quantum Computing Internship",
     org: "Council for Skills and Competencies (CSC India)",
-    meta: "APSCHE Student Internship Initiative · Remote",
+    meta: "APSCHE Student Internship Initiative",
+    mode: "Remote",
     period: "May 2026 – July 2026",
     description:
       "Completed a Quantum Computing Internship, gaining exposure to fundamental concepts and applications of Quantum Computing.",
+    tags: ["Quantum Computing", "Fundamentals", "Applications"],
   },
   {
     role: "Data Structures and Algorithms Internship",
     org: "BeeSkilled",
-    meta: "Online",
+    meta: "Six-week online programme",
+    mode: "Online",
     period: "6 Weeks",
     description:
       "Completed a six-week online internship in Data Structures and Algorithms, strengthening knowledge of fundamental data structures, algorithms, and problem-solving concepts.",
+    tags: ["Data Structures", "Algorithms", "Problem Solving"],
   },
 ];
 
 export const education = [
-  { title: "B.Tech – Computer Science and Engineering", school: "Pragati Engineering College", period: "2024–2028", score: "CGPA 8.3" },
-  { title: "Intermediate (12th Grade)", school: "Sri Chaitanya Vidya Niketan", period: "2022–2024", score: "74%" },
+  { title: "B.Tech – Computer Science and Engineering", school: "Pragati Engineering College", period: "2024–2028", score: "CGPA 8.3", pct: 83 },
+  { title: "Intermediate (12th Grade)", school: "Sri Chaitanya Vidya Niketan", period: "2022–2024", score: "74%", pct: 74 },
 ];
 
 export const skills = [
