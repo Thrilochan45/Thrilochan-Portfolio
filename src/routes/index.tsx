@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight, Award, Check, Copy, ExternalLink, FileText, Github, GraduationCap, Mail, Phone, User, X } from "lucide-react";
+import profilePhoto from "@/assets/profile.jpg.asset.json";
 import { Nav } from "@/components/portfolio/Nav";
 import { ResumeModal } from "@/components/portfolio/ResumeModal";
 import { ContactForm } from "@/components/portfolio/ContactForm";
@@ -95,7 +96,7 @@ function Index() {
                 <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-xl bg-secondary/50" aria-hidden />
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
                   {photoOk ? (
-                    <img src="/profile.jpg" alt="Portrait of Kintali Thrilochan" className="h-full w-full object-cover" onError={() => setPhotoOk(false)} fetchPriority="high" />
+                    <img src={profilePhoto.url} alt="Portrait of Kintali Thrilochan" className="h-full w-full object-cover" onError={() => setPhotoOk(false)} fetchPriority="high" />
                   ) : (
                     <div className="flex h-full flex-col items-center justify-center gap-3 bg-muted text-muted-foreground">
                       <User className="h-20 w-20 text-secondary" aria-hidden />

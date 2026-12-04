@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Loader2, Send } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import emailjs from "@emailjs/browser";
+import { EMAILJS } from "@/lib/emailjs";
 import { contactSchema, type ContactInput } from "@/lib/contact";
 import { profile } from "@/data/portfolio";
 
@@ -29,8 +30,13 @@ export function ContactForm() {
     setErrors({});
     if (trap) { setStatus({ kind: "ok" }); return; } // bot filled hidden field
     setStatus({ kind: "sending" });
-    const { error } = await supabase.from("contact_messages").insert(parsed.data);
-    if (error) {
+    try {
+      const d = parsed.data;
+      await emailjs.send(EMAILJS.serviceId, EMAILJS.templateId, {
+        from_name: d.name, name: d.name, from_email: d.email, email: d.email, reply_to: d.email,
+        subject: d.subject, title: d.subject, message: d.message, to_email: profile.email,
+      }, { publicKey: EMAILJS.publicKey });
+    } catch (error) {
       console.error(error);
       setStatus({ kind: "error" });
       return;
