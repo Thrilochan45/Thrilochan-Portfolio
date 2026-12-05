@@ -71,8 +71,6 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --shadow-soft: var(--shadow-soft);
-  --shadow-card: var(--shadow-card);
-  --shadow-lift: var(--shadow-lift);
 }
 
 :root {
@@ -111,8 +109,6 @@
   --sidebar-ring: oklch(0.39 0.045 155);
   --paper: oklch(0.988 0.006 92);
   --shadow-soft: 0 18px 40px -24px color-mix(in oklab, var(--primary) 35%, transparent);
-  --shadow-card: 0 1px 0 oklch(1 0 0 / 0.6) inset, 0 10px 26px -20px color-mix(in oklab, var(--primary) 45%, transparent);
-  --shadow-lift: 0 26px 52px -28px color-mix(in oklab, var(--primary) 60%, transparent);
 }
 
 @layer base {
@@ -160,66 +156,9 @@ section[id] { scroll-margin-top: 5rem; }
   line-height: 0.95;
 }
 
-/* Paper surface used by every card on the page */
-.paper-card {
-  background-color: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-card);
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 9999px;
-  border: 1px solid color-mix(in oklab, var(--secondary) 55%, var(--border));
-  background: color-mix(in oklab, var(--secondary) 14%, var(--card));
-  padding: 0.2rem 0.6rem;
-  font-size: 0.75rem;
-  line-height: 1.1rem;
-  color: color-mix(in oklab, var(--primary) 85%, var(--foreground));
-}
-
-/* Decorative circuit band that anchors each project card */
-.motif {
-  position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid var(--border);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='none' stroke='%23344E41' stroke-width='1' opacity='0.18'%3E%3Cpath d='M0 30h40l18 18h50M90 0v22l16 16v50M180 90h-38l-16 16v74M0 140h30l16-16h40l16 16h26M44 180v-30l22-22'/%3E%3Ccircle cx='108' cy='44' r='3'/%3E%3Ccircle cx='132' cy='106' r='3'/%3E%3Ccircle cx='78' cy='126' r='3'/%3E%3C/svg%3E"),
-    linear-gradient(135deg, color-mix(in oklab, var(--primary) 12%, var(--card)), color-mix(in oklab, var(--secondary) 30%, var(--card)));
-  background-size: 180px 180px, cover;
-}
-.motif-1 {
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='none' stroke='%23344E41' stroke-width='1' opacity='0.18'%3E%3Cpath d='M0 30h40l18 18h50M90 0v22l16 16v50M180 90h-38l-16 16v74M0 140h30l16-16h40l16 16h26M44 180v-30l22-22'/%3E%3Ccircle cx='108' cy='44' r='3'/%3E%3Ccircle cx='132' cy='106' r='3'/%3E%3Ccircle cx='78' cy='126' r='3'/%3E%3C/svg%3E"),
-    linear-gradient(135deg, color-mix(in oklab, var(--accent) 18%, var(--card)), color-mix(in oklab, var(--secondary) 26%, var(--card)));
-  background-size: 180px 180px, cover;
-}
-.motif-2 {
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='none' stroke='%23FBF9F3' stroke-width='1' opacity='0.28'%3E%3Cpath d='M0 30h40l18 18h50M90 0v22l16 16v50M180 90h-38l-16 16v74M0 140h30l16-16h40l16 16h26M44 180v-30l22-22'/%3E%3Ccircle cx='108' cy='44' r='3'/%3E%3Ccircle cx='132' cy='106' r='3'/%3E%3Ccircle cx='78' cy='126' r='3'/%3E%3C/svg%3E"),
-    linear-gradient(135deg, color-mix(in oklab, var(--primary) 92%, oklch(0 0 0)), color-mix(in oklab, var(--primary) 55%, var(--secondary)));
-  background-size: 180px 180px, cover;
-}
-
-/* Scroll reveal: the class is added by JS, so content stays visible without it */
-[data-reveal].reveal {
-  opacity: 0;
-  transform: translateY(18px);
-}
-[data-reveal].reveal.is-in {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  [data-reveal].reveal { opacity: 1; transform: none; }
 }
 
 @media print {

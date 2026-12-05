@@ -4,6 +4,9 @@ import { ArrowUpRight, Award, Check, Copy, ExternalLink, FileText, Github, Gradu
 import { Nav } from "@/components/portfolio/Nav";
 import { ResumeModal } from "@/components/portfolio/ResumeModal";
 import { ContactForm } from "@/components/portfolio/ContactForm";
+import { PortfolioDialog } from "@/components/portfolio/PortfolioDialog";
+import { Button } from "@/components/ui/button";
+import { DialogClose, DialogTitle } from "@/components/ui/dialog";
 import { achievements, certifications, education, experience, profile, projects, skills, socials, type Project } from "@/data/portfolio";
 
 const TITLE = "Kintali Thrilochan | Software & Web Developer Portfolio";
@@ -264,16 +267,14 @@ function Index() {
         </div>
 
         {detail && (
-          <div role="dialog" aria-modal="true" aria-label={detail.title} className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/50 p-4" onClick={() => setDetail(null)}>
-            <div className="relative w-full max-w-lg rounded-lg bg-card p-8 shadow-2xl" onClick={(e) => e.stopPropagation()}>
-              <button onClick={() => setDetail(null)} className="absolute right-4 top-4 rounded p-1 hover:bg-muted" aria-label="Close details" autoFocus><X className="h-5 w-5" /></button>
+          <PortfolioDialog onClose={() => setDetail(null)} className="fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg bg-card p-8 shadow-2xl">
+              <DialogClose asChild><Button variant="ghost" size="icon" className="absolute right-4 top-4 h-auto w-auto rounded p-1 hover:bg-muted" aria-label="Close details"><X className="h-5 w-5" /></Button></DialogClose>
               <p className="font-mono text-xs uppercase tracking-wider text-accent">{detail.category}</p>
-              <h3 className="mt-2 font-display text-3xl font-semibold text-primary">{detail.title}</h3>
+              <DialogTitle className="mt-2 font-display text-3xl font-semibold leading-normal tracking-normal text-primary">{detail.title}</DialogTitle>
               <p className="mt-4 leading-relaxed">{detail.description}</p>
               {detail.tech.length > 0 && <p className="mt-4 text-sm"><strong>Technologies:</strong> {detail.tech.join(", ")}</p>}
               <a href={detail.github} {...ext} className="mt-6 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground"><Github className="h-4 w-4" />View on GitHub</a>
-            </div>
-          </div>
+          </PortfolioDialog>
         )}
       </div>
       {resumeOpen && <ResumeModal onClose={() => setResumeOpen(false)} />}
