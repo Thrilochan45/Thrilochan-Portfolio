@@ -36,7 +36,7 @@ export const projects: Project[] = [
     description:
       "Designed and developed a Hybrid QR-Barcode Communication System to enable efficient data encoding and retrieval using QR codes and traditional barcodes.",
     tech: [],
-    github: "https://github.com/Thrilochan45",
+    github: "https://github.com/Thrilochan45/HYBRID_QR_BARCODE_COMMUNICATION_SYSTEM",
   },
   {
     title: "Event Management Python",
@@ -44,7 +44,7 @@ export const projects: Project[] = [
     description:
       "Developed a Python-based system to manage event registrations, schedules, and participant details with a simple and user-friendly approach.",
     tech: ["Python"],
-    github: "https://github.com/Thrilochan45",
+    github: "https://github.com/Thrilochan45/Event-Management-Python",
   },
   {
     title: "Neon Flow: Physics Puzzle",
@@ -52,7 +52,7 @@ export const projects: Project[] = [
     description:
       "Designed Neon Flow: Physics Puzzle, a visually engaging, logic-based puzzle game for students and casual players.",
     tech: [],
-    github: "https://github.com/Thrilochan45",
+    github: "https://github.com/Thrilochan45/Neon-Flow-Physics-Puzzle",
   },
 ];
 
